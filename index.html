@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PureVision – Eye Care Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --peach:     #f5c5a3;
+  --peach-d:   #e8a882;
+  --peach-l:   #fce8d8;
+  --peach-xl:  #fef5ef;
+  --cream:     #fdf8f4;
+  --sand:      #ede0d4;
+  --warm:      #c49a7a;
+  --brown:     #7a5c44;
+  --ink:       #2d1f14;
+  --muted:     #9b8276;
+  --white:     #ffffff;
+  --r:         18px;
+  --r-lg:      28px;
+  --shadow:    0 2px 40px rgba(122,92,68,.10);
+  --shadow-3d: 0 20px 60px rgba(122,92,68,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+/* ── CURSOR ── */
+body{cursor:none;}
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--peach-d);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .15s,width .3s,height .3s,background .3s;}
+#cur2{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--peach-d);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .08s,width .3s,height .3s;}
+a:hover~#cur,button:hover~#cur{width:20px;height:20px;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:1.4rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s;}
+nav.scrolled{background:rgba(253,248,244,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(197,154,122,.15);box-shadow:0 4px 30px rgba(122,92,68,.06);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;letter-spacing:2px;color:var(--ink);text-decoration:none;}
+.logo em{color:var(--warm);font-style:normal;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;font-weight:400;}
+.nav-links a:hover{color:var(--ink);}
+.nav-cta{background:var(--ink)!important;color:var(--peach-l)!important;padding:.6rem 1.6rem;border-radius:50px;letter-spacing:1px!important;transition:transform .25s,box-shadow .25s!important;}
+.nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 8px 24px rgba(45,31,20,.2)!important;color:var(--peach-l)!important;}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 5rem 4rem;gap:4rem;background:var(--cream);position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;right:-8rem;top:-8rem;width:42rem;height:42rem;border-radius:50%;background:radial-gradient(circle,var(--peach-l) 0%,var(--peach-xl) 50%,transparent 70%);pointer-events:none;}
+.hero-label{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--warm);margin-bottom:1.4rem;display:flex;align-items:center;gap:.7rem;}
+.hero-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--warm);}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:300;line-height:1.08;letter-spacing:-1px;color:var(--ink);margin-bottom:1.6rem;}
+h1 em{color:var(--warm);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:2.5rem;font-weight:300;}
+.btns{display:flex;gap:1rem;align-items:center;}
+.btn-dark{background:var(--ink);color:var(--peach-l);padding:.85rem 2.2rem;border-radius:50px;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;font-family:'Jost',sans-serif;font-weight:400;border:none;cursor:pointer;transition:transform .25s,box-shadow .25s;}
+.btn-dark:hover{transform:translateY(-3px);box-shadow:var(--shadow-3d);}
+.btn-ghost{background:none;color:var(--muted);padding:.85rem 1.5rem;border:none;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;font-weight:400;cursor:pointer;transition:color .3s;display:flex;align-items:center;gap:.5rem;}
+.btn-ghost:hover{color:var(--ink);}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--sand);}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:500;color:var(--ink);}
+.stat-l{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+
+/* ── 3D EYE ── */
+.hero-eye{display:flex;align-items:center;justify-content:center;position:relative;}
+.eye-scene{width:380px;height:380px;perspective:900px;position:relative;}
+.eye-card{width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s ease;position:relative;}
+.eye-scene:hover .eye-card{transform:rotateY(8deg) rotateX(-4deg) scale(1.03);}
+.eye-orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 38% 35%,var(--peach-l) 0%,var(--peach) 25%,var(--peach-d) 55%,var(--warm) 75%,var(--brown) 92%,var(--ink) 100%);box-shadow:0 30px 80px rgba(122,92,68,.3),0 0 0 1px rgba(197,154,122,.15),inset 0 -20px 60px rgba(45,31,20,.15),inset 0 20px 40px rgba(255,255,255,.25);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.eye-orb::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0%,rgba(255,220,200,.12) 20%,transparent 40%,rgba(255,220,200,.08) 60%,transparent 80%,rgba(255,220,200,.1) 100%);animation:irisRot 25s linear infinite;}
+.iris-ring{width:64%;height:64%;border-radius:50%;background:radial-gradient(circle at 38% 38%,rgba(100,60,30,.7),rgba(45,20,10,.85) 50%,rgba(20,8,3,.95));position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(45,31,20,.4),inset 0 4px 12px rgba(255,180,120,.15);}
+.iris-ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(197,154,122,.12) 0deg 6deg,transparent 6deg 12deg);}
+.pupil-dot{width:36%;height:36%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(60,30,10,.8),#0f0604);position:absolute;box-shadow:0 0 20px rgba(0,0,0,.5);}
+.pupil-dot::after{content:'';position:absolute;width:32%;height:32%;border-radius:50%;background:rgba(255,255,255,.75);top:14%;left:20%;filter:blur(1px);}
+.eye-shine{position:absolute;top:12%;left:15%;width:22%;height:22%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);filter:blur(3px);}
+.eye-glow-outer{position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(197,154,122,.2);animation:glowPulse 3.5s ease-in-out infinite;}
+.eye-glow-outer2{position:absolute;inset:-34px;border-radius:50%;border:1px solid rgba(197,154,122,.1);animation:glowPulse 3.5s 1s ease-in-out infinite;}
+.eye-tag{position:absolute;background:var(--white);border:1px solid var(--sand);border-radius:14px;padding:.7rem 1rem;font-size:.78rem;font-weight:400;color:var(--brown);box-shadow:var(--shadow);backdrop-filter:blur(6px);}
+.eye-tag strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--ink);}
+.eye-tag.t1{bottom:-1rem;right:-2rem;animation:floatTag 4s ease-in-out infinite;}
+.eye-tag.t2{top:1rem;left:-2.5rem;animation:floatTag 4s 2s ease-in-out infinite;}
+@keyframes irisRot{to{transform:rotate(360deg)}}
+@keyframes glowPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes floatTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── SECTION BASE ── */
+section:not(#hero){padding:5.5rem 5rem;}
+.s-label{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--warm);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;}
+.s-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--warm);}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;line-height:1.15;color:var(--ink);margin-bottom:1rem;letter-spacing:-.5px;}
+.s-desc{font-size:.93rem;color:var(--muted);line-height:1.9;max-width:500px;font-weight:300;}
+
+/* ── SERVICES ── */
+#services{background:var(--peach-xl);}
+.svcs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.svc{background:var(--white);border-radius:var(--r-lg);padding:2.2rem;border:1px solid rgba(197,154,122,.15);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;position:relative;overflow:hidden;cursor:pointer;transform-style:preserve-3d;}
+.svc::after{content:'';position:absolute;inset:0;border-radius:var(--r-lg);background:linear-gradient(135deg,rgba(245,197,163,.08),transparent);opacity:0;transition:opacity .4s;}
+.svc:hover{transform:translateY(-10px) rotateX(3deg) rotateY(-2deg);box-shadow:0 30px 60px rgba(122,92,68,.16),0 0 0 1px rgba(197,154,122,.2);}
+.svc:hover::after{opacity:1;}
+.svc-no{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--peach-d);line-height:1;margin-bottom:1.5rem;opacity:.5;}
+.svc h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--ink);margin-bottom:.7rem;}
+.svc p{font-size:.85rem;color:var(--muted);line-height:1.8;font-weight:300;}
+.svc-arrow{margin-top:1.5rem;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm);display:flex;align-items:center;gap:.5rem;transition:gap .3s;}
+.svc:hover .svc-arrow{gap:.9rem;}
+
+/* ── ABOUT ── */
+#about{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-img{position:relative;}
+.clinic-card{background:var(--peach-xl);border-radius:var(--r-lg);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;border:1px solid rgba(197,154,122,.2);position:relative;overflow:hidden;transform-style:preserve-3d;}
+.clinic-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(245,197,163,.4),transparent 60%);}
+.clinic-icon{font-size:5rem;position:relative;z-index:1;}
+.clinic-card-text{text-align:center;padding:0 2rem;position:relative;z-index:1;}
+.clinic-card-text h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--ink);margin-bottom:.5rem;}
+.clinic-card-text p{font-size:.82rem;color:var(--muted);line-height:1.7;font-weight:300;}
+.badges{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
+.badge{background:var(--white);border:1px solid rgba(197,154,122,.25);border-radius:8px;padding:.5rem .9rem;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--brown);font-weight:400;}
+.a-tag{position:absolute;background:var(--white);border:1px solid var(--sand);border-radius:14px;padding:.8rem 1.2rem;font-size:.78rem;color:var(--brown);box-shadow:var(--shadow);}
+.a-tag strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);}
+.a-tag.a1{top:2rem;right:-2rem;animation:floatTag 4.5s ease-in-out infinite;}
+.a-tag.a2{bottom:3rem;left:-2rem;animation:floatTag 4.5s 2s ease-in-out infinite;}
+.feats{margin-top:2rem;}
+.feat{display:flex;align-items:flex-start;gap:1.2rem;padding:1.4rem 0;border-bottom:1px solid var(--sand);}
+.feat:last-child{border-bottom:none;}
+.feat-n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--peach-d);min-width:32px;line-height:1;}
+.feat-ttl{font-size:.9rem;font-weight:500;color:var(--ink);margin-bottom:.3rem;letter-spacing:.3px;}
+.feat-desc{font-size:.82rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+/* ── DOCTORS ── */
+#doctors{background:var(--peach-xl);}
+.docs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.5rem;}
+.doc{background:var(--white);border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(197,154,122,.12);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;cursor:pointer;transform-style:preserve-3d;}
+.doc:hover{transform:translateY(-10px) rotateX(3deg);box-shadow:0 30px 50px rgba(122,92,68,.15);}
+.doc-img{height:200px;background:linear-gradient(160deg,var(--peach-l),var(--sand));display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative;overflow:hidden;}
+.doc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(253,248,244,.9));}
+.doc-body{padding:1.4rem;}
+.doc-stars{color:var(--peach-d);font-size:.75rem;letter-spacing:2px;margin-bottom:.5rem;}
+.doc-body h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:.2rem;}
+.doc-spec{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--warm);margin-bottom:.4rem;}
+.doc-exp{font-size:.78rem;color:var(--muted);font-weight:300;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--white);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.test{background:var(--peach-xl);border:1px solid rgba(197,154,122,.18);border-radius:var(--r-lg);padding:2rem;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;transform-style:preserve-3d;}
+.test:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 25px 50px rgba(122,92,68,.12);}
+.test-q{font-family:'Cormorant Garamond',serif;font-size:3rem;line-height:.8;color:var(--peach-d);margin-bottom:1rem;opacity:.6;}
+.test p{font-size:.88rem;color:var(--brown);line-height:1.85;font-weight:300;font-style:italic;margin-bottom:1.5rem;}
+.test-by{display:flex;align-items:center;gap:.8rem;}
+.by-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--peach-d),var(--warm));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:500;color:var(--white);}
+.by-n{font-size:.85rem;font-weight:500;color:var(--ink);}
+.by-r{font-size:.75rem;color:var(--muted);font-weight:300;}
+
+/* ── CONTACT ── */
+#contact{background:var(--cream);display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start;}
+.contact-l h2{margin-bottom:.5rem;}
+.contact-l .s-desc{margin-bottom:2rem;}
+.info-item{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--sand);}
+.info-item:first-of-type{border-top:1px solid var(--sand);}
+.i-icon{width:36px;height:36px;border-radius:10px;background:var(--peach-xl);border:1px solid rgba(197,154,122,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.i-lbl{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm);margin-bottom:.3rem;}
+.i-val{font-size:.88rem;color:var(--ink);line-height:1.6;font-weight:400;}
+.i-val a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--peach-d);padding-bottom:1px;}
+
+/* 3D MAP */
+.map-3d{margin-top:2rem;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(197,154,122,.18);box-shadow:var(--shadow);background:var(--peach-xl);height:220px;position:relative;transform-style:preserve-3d;perspective:600px;cursor:pointer;}
+.map-3d:hover .map-inner{transform:rotateX(4deg) scale(1.02);}
+.map-inner{width:100%;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1);position:relative;display:flex;align-items:center;justify-content:center;}
+.map-grid-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35;}
+.map-roads{position:absolute;inset:0;width:100%;height:100%;opacity:.6;}
+.map-center-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-80%);z-index:10;text-align:center;}
+.pin-dot{width:18px;height:18px;background:var(--warm);border-radius:50%;border:3px solid var(--white);box-shadow:0 4px 16px rgba(122,92,68,.4);margin:0 auto;animation:pinBounce 2.5s ease-in-out infinite;}
+.pin-shadow{width:10px;height:4px;background:rgba(122,92,68,.25);border-radius:50%;margin:4px auto 0;animation:pinBounce 2.5s ease-in-out infinite;animation-delay:.05s;}
+.pin-label{background:var(--white);border:1px solid var(--sand);border-radius:10px;padding:.5rem .8rem;margin-top:.8rem;font-size:.72rem;font-weight:500;color:var(--ink);letter-spacing:.5px;white-space:nowrap;box-shadow:var(--shadow);}
+@keyframes pinBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.map-open-btn{position:absolute;bottom:1rem;right:1rem;background:var(--ink);color:var(--peach-l);border:none;border-radius:50px;padding:.5rem 1.1rem;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:transform .2s,box-shadow .2s;z-index:10;}
+.map-open-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(45,31,20,.2);}
+
+/* FORM */
+.contact-form{background:var(--white);border:1px solid rgba(197,154,122,.15);border-radius:var(--r-lg);padding:2.5rem;box-shadow:var(--shadow);}
+.contact-form h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--ink);margin-bottom:.4rem;}
+.contact-form>p{font-size:.82rem;color:var(--muted);margin-bottom:2rem;font-weight:300;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.f-group{margin-bottom:1rem;}
+label{display:block;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;font-weight:400;}
+input,select,textarea{width:100%;padding:.8rem 1.1rem;background:var(--peach-xl);border:1px solid rgba(197,154,122,.2);border-radius:var(--r);color:var(--ink);font-family:'Jost',sans-serif;font-size:.88rem;font-weight:300;outline:none;transition:border-color .3s,background .3s;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--warm);background:var(--white);}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c49a7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;}
+select option{background:var(--cream);}
+textarea{resize:vertical;min-height:100px;}
+.f-submit{width:100%;padding:.95rem;background:var(--ink);color:var(--peach-l);border:none;border-radius:50px;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-family:'Jost',sans-serif;cursor:pointer;margin-top:.5rem;transition:transform .25s,box-shadow .25s;}
+.f-submit:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(45,31,20,.2);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:var(--peach-l);padding:3rem 5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:2px;}
+.f-logo em{color:var(--peach-d);font-style:normal;}
+.f-links{display:flex;gap:2rem;justify-content:center;}
+.f-links a{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(252,232,216,.45);text-decoration:none;transition:color .3s;}
+.f-links a:hover{color:var(--peach-l);}
+.f-copy{font-size:.72rem;color:rgba(252,232,216,.3);text-align:right;font-weight:300;}
+
+/* ── WHATSAPP ── */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:9999;}
+.wa-btn{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25d366,#20c05c);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.35);transition:transform .3s,box-shadow .3s;}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 12px 35px rgba(37,211,102,.45);}
+.wa-btn svg{width:28px;height:28px;fill:white;}
+.wa-ring{position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(37,211,102,.4);animation:waring 2.5s ease-in-out infinite;}
+.wa-ring2{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(37,211,102,.2);animation:waring 2.5s .8s ease-in-out infinite;}
+@keyframes waring{0%,100%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.wa-panel{position:absolute;bottom:70px;right:0;width:300px;background:var(--white);border:1px solid var(--sand);border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(45,31,20,.15);transform:scale(.85) translateY(10px);transform-origin:bottom right;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.22,1,.36,1);}
+.wa-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
+.wa-head{background:linear-gradient(135deg,#128c7e,#25d366);padding:1.2rem 1.4rem;display:flex;align-items:center;gap:.8rem;}
+.wa-av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.wa-name{color:white;font-weight:500;font-size:.9rem;}
+.wa-status{color:rgba(255,255,255,.8);font-size:.75rem;}
+.wa-body{padding:1.2rem 1.4rem;}
+.wa-msg{background:var(--peach-xl);border-radius:0 14px 14px 14px;padding:.9rem 1rem;font-size:.82rem;color:var(--brown);line-height:1.6;margin-bottom:1rem;border:1px solid rgba(197,154,122,.15);}
+.wa-msg-time{font-size:.68rem;color:var(--muted);margin-top:.4rem;}
+.wa-go{width:100%;background:var(--ink);color:var(--peach-l);border:none;border-radius:50px;padding:.85rem;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;font-family:'Jost',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.wa-go:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(45,31,20,.2);}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.vis{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:1.2rem 2.5rem;}
+  #hero{grid-template-columns:1fr;padding:6rem 2.5rem 4rem;}
+  #hero::before{display:none;}
+  .eye-scene{width:280px;height:280px;margin:0 auto;}
+  section:not(#hero){padding:4rem 2.5rem;}
+  #about{grid-template-columns:1fr;}
+  #contact{grid-template-columns:1fr;}
+  .svcs-grid{grid-template-columns:1fr 1fr;}
+  .docs-grid{grid-template-columns:1fr 1fr;}
+  .test-grid{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;text-align:center;}
+  .f-copy{text-align:center;}
+  .f-links{justify-content:center;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Pure<em>Vision</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-label">Sector 102, Gurugram</div>
+    <h1>See Clearly,<br>Live <em>Beautifully</em></h1>
+    <p class="hero-sub">Precision eye care in a calm, refined setting. From routine consultations to advanced laser surgery — your vision is our art.</p>
+    <div class="btns">
+      <a href="#contact" class="btn-dark">Book a Visit</a>
+      <a href="#services" class="btn-ghost">Explore Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">15K+</div><div class="stat-l">Patients Treated</div></div>
+      <div><div class="stat-n">12 Yrs</div><div class="stat-l">Of Excellence</div></div>
+      <div><div class="stat-n">98%</div><div class="stat-l">Success Rate</div></div>
+    </div>
+  </div>
+  <div class="hero-eye">
+    <div class="eye-scene">
+      <div class="eye-card">
+        <div class="eye-orb">
+          <div class="iris-ring">
+            <div class="pupil-dot"></div>
+          </div>
+          <div class="eye-shine"></div>
+        </div>
+        <div class="eye-glow-outer"></div>
+        <div class="eye-glow-outer2"></div>
+        <div class="eye-tag t1"><strong>4.9 ★</strong>Google Reviews</div>
+        <div class="eye-tag t2"><strong>NABH</strong>Accredited</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="s-label">What We Offer</div>
+    <h2>Specialised Eye Care,<br>Thoughtfully Delivered</h2>
+  </div>
+  <div class="svcs-grid">
+    <div class="svc reveal">
+      <div class="svc-no">01</div>
+      <h3>Comprehensive Eye Exam</h3>
+      <p>Digital retinal imaging and full biometric analysis for a complete picture of your eye health.</p>
+      <div class="svc-arrow">Book now →</div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-no">02</div>
+      <h3>LASIK & Laser Surgery</h3>
+      <p>Blade-free, femtosecond-guided vision correction tailored precisely to your corneal profile.</p>
+      <div class="svc-arrow">Learn more →</div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-no">03</div>
+      <h3>Cataract Surgery</h3>
+      <p>Micro-incision phacoemulsification with premium IOL implants for swift, clear recovery.</p>
+      <div class="svc-arrow">Learn more →</div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-no">04</div>
+      <h3>Glaucoma Management</h3>
+      <p>Early OCT screening and personalised pressure-control therapies to protect long-term sight.</p>
+      <div class="svc-arrow">Learn more →</div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-no">05</div>
+      <h3>Paediatric Eye Care</h3>
+      <p>Gentle, child-friendly assessments to catch and correct vision issues at the earliest stage.</p>
+      <div class="svc-arrow">Learn more →</div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-no">06</div>
+      <h3>Contact Lens Clinic</h3>
+      <p>Specialist fitting for soft, RGP and specialty lenses, ensuring comfort and optical clarity.</p>
+      <div class="svc-arrow">Learn more →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img reveal">
+    <div class="clinic-card">
+      <div class="clinic-icon">🏥</div>
+      <div class="clinic-card-text">
+        <h3>PureVision Eye Care Centre</h3>
+        <p>A calm, modern space designed around you — where clinical excellence meets unhurried, compassionate care.</p>
+      </div>
+      <div class="badges">
+        <span class="badge">ISO Certified</span>
+        <span class="badge">NABH</span>
+        <span class="badge">AI Diagnostics</span>
+      </div>
+    </div>
+    <div class="a-tag a1"><strong>15K+</strong>Happy Patients</div>
+    <div class="a-tag a2"><strong>4.9 ★</strong>Rated on Google</div>
+  </div>
+  <div class="reveal">
+    <div class="s-label">Why Choose Us</div>
+    <h2>Elegance in Every<br>Examination</h2>
+    <p class="s-desc">We believe exceptional eye care should be as comfortable as it is precise.</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="feat-n">01</div>
+        <div><div class="feat-ttl">Award-Winning Specialists</div><div class="feat-desc">Fellowship-trained ophthalmologists recognised at national level for clinical excellence.</div></div>
+      </div>
+      <div class="feat">
+        <div class="feat-n">02</div>
+        <div><div class="feat-ttl">Latest Diagnostic Technology</div><div class="feat-desc">AI-powered OCT, topography and femtosecond lasers ensure precision at every step.</div></div>
+      </div>
+      <div class="feat">
+        <div class="feat-n">03</div>
+        <div><div class="feat-ttl">Same-Day Consultations</div><div class="feat-desc">Rapid imaging and in-house labs mean results and treatment plans often within one visit.</div></div>
+      </div>
+      <div class="feat">
+        <div class="feat-n">04</div>
+        <div><div class="feat-ttl">Transparent, Accessible Pricing</div><div class="feat-desc">Clear fee schedules, insurance support and easy EMI options — no surprises.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <div class="s-label">Our Team</div>
+      <h2 style="margin-bottom:0;">Meet Our Specialists</h2>
+    </div>
+    <a href="#contact" class="btn-dark" style="text-decoration:none;font-size:.75rem;">Book a Consult →</a>
+  </div>
+  <div class="docs-grid">
+    <div class="doc reveal">
+      <div class="doc-img">👨‍⚕️</div>
+      <div class="doc-body">
+        <div class="doc-stars">★★★★★</div>
+        <h3>Dr. Rajesh Sharma</h3>
+        <div class="doc-spec">LASIK & Refractive Surgery</div>
+        <div class="doc-exp">18 Yrs · MS Ophthalmology</div>
+      </div>
+    </div>
+    <div class="doc reveal">
+      <div class="doc-img">👩‍⚕️</div>
+      <div class="doc-body">
+        <div class="doc-stars">★★★★★</div>
+        <h3>Dr. Priya Mehta</h3>
+        <div class="doc-spec">Retina & Vitreous</div>
+        <div class="doc-exp">14 Yrs · FRCS London</div>
+      </div>
+    </div>
+    <div class="doc reveal">
+      <div class="doc-img">👨‍⚕️</div>
+      <div class="doc-body">
+        <div class="doc-stars">★★★★★</div>
+        <h3>Dr. Ankit Verma</h3>
+        <div class="doc-spec">Cataract & Glaucoma</div>
+        <div class="doc-exp">11 Yrs · DNB Fellow</div>
+      </div>
+    </div>
+    <div class="doc reveal">
+      <div class="doc-img">👩‍⚕️</div>
+      <div class="doc-body">
+        <div class="doc-stars">★★★★★</div>
+        <h3>Dr. Sunita Patel</h3>
+        <div class="doc-spec">Paediatric Eye Care</div>
+        <div class="doc-exp">9 Yrs · DOMS, DORL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+    <div class="s-label" style="justify-content:center;">Patient Stories</div>
+    <h2>Voices of Clarity</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test reveal">
+      <div class="test-q">"</div>
+      <p>After my LASIK at PureVision, I woke up seeing perfectly. Dr. Sharma's calm confidence made the whole experience feel effortless. Truly life-changing.</p>
+      <div class="test-by"><div class="by-av">AK</div><div><div class="by-n">Amit Kumar</div><div class="by-r">LASIK Patient · Delhi</div></div></div>
+    </div>
+    <div class="test reveal">
+      <div class="test-q">"</div>
+      <p>My mother's cataract surgery was handled with such warmth and skill. The results exceeded every expectation. We are deeply grateful to the entire team.</p>
+      <div class="test-by"><div class="by-av">SR</div><div><div class="by-n">Sunanda Rao</div><div class="by-r">Cataract Family · Gurugram</div></div></div>
+    </div>
+    <div class="test reveal">
+      <div class="test-q">"</div>
+      <p>Dr. Sunita diagnosed my son's amblyopia early with such gentleness. He now loves his visits. I cannot recommend PureVision enough to any parent.</p>
+      <div class="test-by"><div class="by-av">PJ</div><div><div class="by-n">Pooja Jain</div><div class="by-r">Paediatric Parent · Gurgaon</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-l reveal">
+    <div class="s-label">Find Us</div>
+    <h2>Come See Us</h2>
+    <p class="s-desc">We're conveniently located in Suncity Venue, Sector 102. Walk in or book ahead — we're here for you.</p>
+
+    <div class="info-item">
+      <div class="i-icon">📍</div>
+      <div>
+        <div class="i-lbl">Address</div>
+        <div class="i-val">Shop No. 5, Suncity Venue,<br>Sector 102, Gurugram, Haryana</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="i-icon">📞</div>
+      <div>
+        <div class="i-lbl">Phone & WhatsApp</div>
+        <div class="i-val"><a href="tel:+917988914942">+91 79889 14942</a></div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="i-icon">🕐</div>
+      <div>
+        <div class="i-lbl">Hours</div>
+        <div class="i-val">Mon – Sat &nbsp;9:00 am – 7:00 pm<br>Sunday &nbsp;Emergency Only</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="i-icon">✉️</div>
+      <div>
+        <div class="i-lbl">Email</div>
+        <div class="i-val"><a href="mailto:info@purevision.in">info@purevision.in</a></div>
+      </div>
+    </div>
+
+    <!-- 3D MAP -->
+    <div class="map-3d" onclick="openMap()">
+      <div class="map-inner">
+        <!-- SVG road grid -->
+        <svg class="map-grid-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="220" fill="#f5ede5"/>
+          <!-- blocks -->
+          <rect x="0" y="0" width="120" height="80" fill="#ede0d4" rx="4"/>
+          <rect x="130" y="0" width="100" height="55" fill="#ede0d4" rx="4"/>
+          <rect x="240" y="0" width="160" height="80" fill="#ede0d4" rx="4"/>
+          <rect x="0" y="90" width="80" height="60" fill="#ede0d4" rx="4"/>
+          <rect x="90" y="65" width="130" height="75" fill="#ede0d4" rx="4"/>
+          <rect x="240" y="90" width="160" height="60" fill="#ede0d4" rx="4"/>
+          <rect x="0" y="160" width="150" height="60" fill="#ede0d4" rx="4"/>
+          <rect x="165" y="150" width="100" height="70" fill="#ede0d4" rx="4"/>
+          <rect x="280" y="160" width="120" height="60" fill="#ede0d4" rx="4"/>
+          <!-- roads -->
+          <rect x="120" y="0" width="10" height="220" fill="#fdf8f4"/>
+          <rect x="230" y="0" width="10" height="220" fill="#fdf8f4"/>
+          <rect x="0" y="80" width="400" height="10" fill="#fdf8f4"/>
+          <rect x="0" y="150" width="400" height="10" fill="#fdf8f4"/>
+          <rect x="0" y="145" width="400" height="1" fill="rgba(197,154,122,.3)"/>
+          <rect x="0" y="160" width="400" height="1" fill="rgba(197,154,122,.3)"/>
+          <!-- labels -->
+          <text x="125" y="40" font-size="7" fill="#c49a7a" font-family="Jost,sans-serif" transform="rotate(90,125,40)">Suncity Blvd</text>
+          <text x="40" y="78" font-size="6" fill="#c49a7a" font-family="Jost,sans-serif">Sector 102 Main</text>
+        </svg>
+        <!-- location marker -->
+        <div class="map-center-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-shadow"></div>
+          <div class="pin-label">PureVision · Shop 5, Suncity Venue</div>
+        </div>
+        <button class="map-open-btn" onclick="event.stopPropagation();openMap()">Open in Maps ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form reveal">
+    <h3>Book an Appointment</h3>
+    <p>We'll confirm your slot within a few hours.</p>
+    <div class="f-row">
+      <div class="f-group"><label>First Name</label><input type="text" placeholder="Rahul"></div>
+      <div class="f-group"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+    </div>
+    <div class="f-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 98765 43210"></div>
+    <div class="f-group"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+    <div class="f-group">
+      <label>Service</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Comprehensive Eye Exam</option>
+        <option>LASIK Surgery Consultation</option>
+        <option>Cataract Evaluation</option>
+        <option>Glaucoma Screening</option>
+        <option>Paediatric Eye Care</option>
+        <option>Contact Lens Fitting</option>
+        <option>Retina Checkup</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="f-row">
+      <div class="f-group"><label>Preferred Date</label><input type="date"></div>
+      <div class="f-group"><label>Preferred Time</label>
+        <select>
+          <option>Morning (9–12)</option>
+          <option>Afternoon (12–3)</option>
+          <option>Evening (3–7)</option>
+        </select>
+      </div>
+    </div>
+    <div class="f-group"><label>Message (optional)</label><textarea placeholder="Any symptoms or queries..."></textarea></div>
+    <button class="f-submit" onclick="submitForm(this)">Confirm Appointment</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Pure<em>Vision</em></div>
+  <div class="f-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="f-copy">© 2025 PureVision Eye Care Centre · Sector 102, Gurugram</div>
+</footer>
+
+<!-- WHATSAPP -->
+<div class="wa">
+  <div class="wa-panel" id="waPanel">
+    <div class="wa-head">
+      <div class="wa-av">👁️</div>
+      <div><div class="wa-name">PureVision Eye Care</div><div class="wa-status">● Usually replies instantly</div></div>
+    </div>
+    <div class="wa-body">
+      <div class="wa-msg">
+        Hello! 👋 Welcome to PureVision Eye Care Centre, Sector 102.<br><br>
+        How can we help you today?
+        <div class="wa-msg-time">PureVision · just now</div>
+      </div>
+      <button class="wa-go" onclick="openWA()">Chat on WhatsApp</button>
+    </div>
+  </div>
+  <div class="wa-ring"></div>
+  <div class="wa-ring2"></div>
+  <button class="wa-btn" onclick="toggleWA()" aria-label="WhatsApp us">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+// Custom cursor
+const c1=document.getElementById('cur'),c2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.left=mx+'px';c1.style.top=my+'px';});
+function animCursor(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;c2.style.left=cx+'px';c2.style.top=cy+'px';requestAnimationFrame(animCursor);}
+animCursor();
+document.querySelectorAll('a,button,.svc,.doc,.test').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c2.style.width='54px';c2.style.height='54px';c2.style.borderColor='var(--warm)';});
+  el.addEventListener('mouseleave',()=>{c2.style.width='36px';c2.style.height='36px';c2.style.borderColor='var(--peach-d)';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// 3D tilt on cards
+document.querySelectorAll('.svc,.doc,.test').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-10px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+// WhatsApp
+function toggleWA(){document.getElementById('waPanel').classList.toggle('open');}
+function openWA(){
+  const msg=encodeURIComponent('Hello PureVision! I\'d like to book an eye care appointment at your Sector 102 clinic. Please share available slots.');
+  window.open('https://wa.me/917988914942?text='+msg,'_blank');
+}
+document.addEventListener('click',e=>{if(!document.querySelector('.wa').contains(e.target))document.getElementById('waPanel').classList.remove('open');});
+
+// Map
+function openMap(){window.open('https://maps.google.com/?q=Suncity+Venue+Sector+102+Gurugram','_blank');}
+
+// Form
+function submitForm(btn){
+  btn.textContent='✓ Request Sent — We\'ll call you shortly';
+  btn.style.background='var(--warm)';
+  setTimeout(()=>{btn.textContent='Confirm Appointment';btn.style.background='';},3500);
+}
+</script>
+</body>
+</html>
